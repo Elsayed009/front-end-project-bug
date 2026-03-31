@@ -1,0 +1,29 @@
+/* تصفير كل المسافات التلقائية للمتصفح */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #0a0e17 !important; /* نفس لون الناف بار بالظبط */
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* تحسين شكل الـ Dropdown */
+.dropdown-menu {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dropdown-item {
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(79, 142, 247, 0.1) !important;
+  color: #4f8ef7 !important;
+}
