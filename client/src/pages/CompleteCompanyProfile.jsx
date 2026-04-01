@@ -9,9 +9,9 @@ function CompleteCompanyProfile() {
   const [error, setError] = useState(null);
 
   const [formData, setFormData] = useState({
-    comName: '',      // اسم الشركة
-    website: '',      // الموقع
-    description: ''   // الوصف
+    comName: '',      
+    website: '',    
+    description: ''   
   });
 
   const handleChange = (e) => {
@@ -24,15 +24,13 @@ function CompleteCompanyProfile() {
     setError(null);
 
     try {
-      // الرابط الصحيح بناءً على server.js بتاعك
       await axios.post('http://localhost:5000/company/profile', formData, {
         withCredentials: true
       });
-      
-      // بعد ما ننشئ البروفايل بنجاح، نرجعه للداشبورد عشان يقدر يعمل برامج
+      //send him to dashbourd so he can mk the program
       navigate('/company');
     } catch (err) {
-      // لو في أخطاء من Joi middleware هتظهر هنا
+      //     Joi middleware error validation 
       const serverErrors = err.response?.data?.errors;
       setError(serverErrors ? serverErrors.join(" | ") : (err.response?.data?.msg || "error happend"));
     } finally {

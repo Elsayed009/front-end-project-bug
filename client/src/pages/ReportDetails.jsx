@@ -37,7 +37,7 @@ function ReportDetails() {
   const handleUpdateStatus = async (newStatus) => {
     setActionLoading(true);
     try {
-      // Calling your update endpoint: router.put("/report/company/:id")
+      // Calling update endpoint: router.put("/report/company/:id")
       await axios.put(`http://localhost:5000/reports/report/company/${id}`, 
         { status: newStatus }, 
         { withCredentials: true }

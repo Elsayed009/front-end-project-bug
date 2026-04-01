@@ -33,7 +33,7 @@ function HunterProfile() {
         });
       } catch (err) {
         if (err.response?.status === 404) {
-          setIsEditing(true); // مفيش بروفايل، هيعمل واحد جديد
+          setIsEditing(true); // no prifile mak new one    
         } else {
           setError("Failed to load profile");
         }

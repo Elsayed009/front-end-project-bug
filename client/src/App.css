@@ -1,4 +1,5 @@
-/* تصفير كل المسافات التلقائية للمتصفح */
+
+/* // default to zero */
 * {
   margin: 0;
   padding: 0;
@@ -8,12 +9,12 @@
 html, body {
   margin: 0 !important;
   padding: 0 !important;
-  background-color: #0a0e17 !important; /* نفس لون الناف بار بالظبط */
+  background-color: #0a0e17 !important; /*  same nav bar coler    */
   overflow-x: hidden;
   width: 100%;
 }
 
-/* تحسين شكل الـ Dropdown */
+/* enhance Dropdown */
 .dropdown-menu {
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;

@@ -6,10 +6,10 @@ import { AuthContext } from '../Context/AuthContext';
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState(''); // To display error messages neatly
+  const [error, setError] = useState(''); // To display error messages 
   
   const navigate = useNavigate();
-  // Getting setUser from our "broadcasting station" (Context) to update the global app state
+  // Getting setUser from our broadcasting station (Context) to update the global app state
   const { setUser } = useContext(AuthContext); 
 
   const handleSubmit = async (e) => {
@@ -17,22 +17,22 @@ function Login() {
     setError(''); // Clear previous errors
     
     try {
-      // 1. Send login credentials to get the token in Cookies
+      //  Send login credentials to get the token in Cookies
       await axios.post('http://localhost:5000/auth/login', 
         { email, password },
         { withCredentials: true }
       );
 
-      // 2. Fetch current user data to determine their Role
+      //  Fetch current user data to determine their Role
       const res = await axios.get('http://localhost:5000/auth/me', {
         withCredentials: true
       });
 
-      // 3. Update the Context immediately with the new data
+      //  Update the Context immediately with the new data
       const userData = res.data.data;
       setUser(userData); 
 
-      // 4. Dynamic routing to the appropriate dashboard
+      //  Dynamic routing to the appropriate dashboard
       navigate(`/${userData.role}`);
 
     } catch (err) {
@@ -52,7 +52,7 @@ function Login() {
                 <p className="text-muted">Login to your Bug Bounty account</p>
               </div>
 
-              {/* Display error message if it exists */}
+              {/* display error message if it exists */}
               {error && <div className="alert alert-danger py-2">{error}</div>}
 
               <form onSubmit={handleSubmit}>

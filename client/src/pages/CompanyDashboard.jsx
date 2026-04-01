@@ -12,15 +12,14 @@ function CompanyDashboard() {
   useEffect(() => {
     const fetchPrograms = async () => {
       try {
-        // نستخدم الـ Endpoint اللي بيجيب برامج الشركة دي بس
+        //  programd Endpoint      method get
         const res = await axios.get('http://localhost:5000/programs/programs', {
           withCredentials: true
         });
-        setPrograms(res.data.data);
+        setPrograms(res.data.data); //axios russin doll
       } catch (err) {
-        // لو مفيش بروفايل أصلاً، الباك إند هيرجع 404 "user not found" (حسب الكود بتاعك)
         if (err.response?.status === 404 && err.response?.data?.msg === "user not found") {
-          navigate('/complete-profile'); // وديه يعمل بروفايل فوراً
+          navigate('/complete-profile'); // send him for mk prfile   
         } else {
           setError(err.response?.data?.msg || "Failed to load programs");
         }

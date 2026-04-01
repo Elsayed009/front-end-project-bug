@@ -12,20 +12,18 @@ function ProgramReports() {
   useEffect(() => {
     const fetchReports = async () => {
       try {
-        // المطابقة مع ملف الراوتر بتاعك: /reports/report/:id
         const response = await axios.get(`http://localhost:5000/reports/report/${id}`, {
           withCredentials: true
         });
         
-        // الداتا راجعة جوه response.data.data زي ما انت كاتب في الكنترولر
         setReports(response.data.data);
         setError(null);
       } catch (err) {
-        // لو الباك إند رجع 404 (no reportes founded) زي ما انت مبرمجه
+        // (no reportes founded)  
         if (err.response && err.response.status === 404) {
-          setReports([]); // خلي المصفوفة فاضية عشان الـ UI يعرض رسالة "مفيش تقارير"
+          setReports([]); // default ui/ux display an empty array
         } else {
-          // أي خطأ تاني (مثلاً السيرفر واقع 500)
+          //     server error  500
           setError(err.response?.data?.msg || err.message);
         }
       } finally {
@@ -58,7 +56,7 @@ function ProgramReports() {
           </Link>
         </div>
 
-        {/* عرض أي خطأ سيرفر حقيقي لو حصل */}
+        {/*server error desplay*/}
         {error && <div className="alert alert-danger">{error}</div>}
 
         <div className="card shadow-sm border-0">
@@ -90,7 +88,7 @@ function ProgramReports() {
                           {report.severity?.toUpperCase() || 'UNKNOWN'}
                         </span>
                         <br />
-                        {/* هنعرض الـ Status اللي انت عملتها في الـ Update Report */}
+                        {/* Status Update Report */}
                         <span className={`badge border ${
                           report.status === 'accepted' ? 'bg-success text-white' : 
                           report.status === 'rejected' ? 'bg-danger text-white' : 

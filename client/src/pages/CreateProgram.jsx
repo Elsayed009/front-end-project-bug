@@ -19,7 +19,7 @@ function CreateProgram() {
       high: 0,
       critical: 0
     },
-    isActive: true // Optional field in your schema
+    isActive: true // Optional field in my schema we use it for the admin 
   });
 
   const handleChange = (e) => {
@@ -49,6 +49,7 @@ function CreateProgram() {
     try {
       // Logic to convert comma-separated string into an array for Joi
       const finalData = {
+        // clean code befor we send it to data base
         ...formData,
         scope: formData.scope.split(',').map(item => item.trim()).filter(item => item !== "")
       };
@@ -60,7 +61,9 @@ function CreateProgram() {
       
       navigate('/company');
     } catch (err) {
-      // If Joi returns multiple errors, they will be inside err.response.data.errors
+      // the input validation but by joi
+      // If Joi returns multiple errors, they will be inside err.response.data.errors 
+      
       const serverError = err.response?.data?.errors ? err.response.data.errors.join(", ") : err.response?.data?.msg;
       setError(serverError || "Failed to create program");
     } finally {
@@ -132,3 +135,7 @@ function CreateProgram() {
 }
 
 export default CreateProgram;
+
+
+
+// الكودالشكل الناتجالاتجاه&larr;←يسار (Left)&rarr;→يمين (Right)&uarr;↑فوق (Up)&darr;↓تحت (Down)&harr;↔أفقي (Horizontal
